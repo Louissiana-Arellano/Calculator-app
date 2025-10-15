@@ -1,0 +1,153 @@
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #e0e0e0, #bdbdbd);
+  margin: 0;
+  padding: 0;
+}
+
+.calculator {
+  width: 420px;           /* Bigger width */
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 14px;
+  background: #222831;    /* Darker body */
+  box-shadow: 0 4px 24px #888;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 2px solid #393e46;
+}
+
+.calculator-display {
+  width: 99%;
+  height: 54px;           /* Bigger display */
+  font-size: 28px;        /* Bigger font */
+  margin-bottom: 14px;
+  text-align: right;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #393e46;
+  background: #eeeeee;    /* Light display */
+  color: #222;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  box-shadow: inset 0 2px 8px #bbb;
+}
+
+.calculator-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.calculator-scientific-buttons {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* All buttons green with white text */
+.btn {
+  padding: 18px;          /* Bigger buttons */
+  font-size: 20px;        /* Bigger text */
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid #393e46;
+  background: #eeeeee;    /* Light buttons */
+  color: #222831;
+  box-shadow: 0 2px 2px #bbb;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  transition: background 0.2s, box-shadow 0.2s;
+  font-weight: bold;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn.sci {
+  background: #00adb5;    /* Cyan for scientific buttons */
+  color: #fff;
+  border: 1px solid #009ca6;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn.clear {
+  background: #ff5722;
+  color: #fff;
+  border: 1px solid #e64a19;
+}
+
+.btn.operator {
+  background: #393e46;
+  color: #fff;
+  border: 1px solid #222831;
+}
+
+.btn.equal {
+  background: #00adb5;
+  color: #fff;
+  border: 1px solid #009ca6;
+}
+
+/* Zero button spans two columns for alignment */
+.btn.zero {
+  grid-column: span 2;
+}
+
+.btn:active {
+  background: #bdbdbd;
+  box-shadow: 0 1px 1px #888;
+}
+
+/* Numbers */
+.btn:not(.operator):not(.equal):not(.clear):not(.sci) {
+  background: #eeeeee;
+  color: #222831;
+  border: 1px solid #bbb;
+}
+
+/* Responsive for mobile */
+@media (max-width: 500px) {
+  .calculator { width: 98vw; padding: 8px; }
+  .btn { padding: 10px; font-size: 14px; }
+  .calculator-display { font-size: 16px; height: 32px; }
+  .calculator-scientific-buttons { gap: 3px; }
+  .calculator-buttons { gap: 3px; }
+}
+
+.dpad-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  grid-column: span 4;
+  margin: 8px 0;
+  gap: 8px;
+}
+
+.btn.dpad {
+  background: #393e46;
+  color: #00adb5;
+  border: 2px solid #222831;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  box-shadow: 0 1px 2px #222831;
+  pointer-events: none; /* D-pad is just for looks */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
